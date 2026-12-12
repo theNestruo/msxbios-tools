@@ -211,6 +211,18 @@ public class MsxBiosToolsApp implements Callable<Integer> {
 		@Option(names = { "--" + Frequency.KEY }, description = Frequency.PATCH_HELP)
 		private String frequencyValue;
 
+		@Option(names = { "--" + CountryBasicVersion.KEY }, description = CountryBasicVersion.PATCH_HELP)
+		private String countryBasicVersionValue;
+
+		@Option(names = { "--" + CountryKeyboardType.KEY }, description = CountryKeyboardType.PATCH_HELP)
+		private String countryKeyboardTypeValue;
+
+		@Option(names = { "--" + CountryDateFormat.KEY }, description = CountryDateFormat.PATCH_HELP)
+		private String countryDateFormatValue;
+
+		@Option(names = { "--" + CountryCharacterSet.KEY }, description = CountryCharacterSet.PATCH_HELP)
+		private String countryCharacterSetValue;
+
 		@Option(names = { "--" + SystemFont.KEY }, description = SystemFont.PATCH_HELP)
 		private String systemFontValue;
 
@@ -234,6 +246,10 @@ public class MsxBiosToolsApp implements Callable<Integer> {
 
 			List<Pair<Patcher, String>> patchers = new ArrayList<>();
 			this.addPatcherIfNotEmpty(patchers, Frequency.INSTANCE, this.frequencyValue);
+			this.addPatcherIfNotEmpty(patchers, CountryBasicVersion.INSTANCE, this.countryBasicVersionValue);
+			this.addPatcherIfNotEmpty(patchers, CountryKeyboardType.INSTANCE, this.countryKeyboardTypeValue);
+			this.addPatcherIfNotEmpty(patchers, CountryDateFormat.INSTANCE, this.countryDateFormatValue);
+			this.addPatcherIfNotEmpty(patchers, CountryCharacterSet.INSTANCE, this.countryCharacterSetValue);
 			this.addPatcherIfNotEmpty(patchers, SystemFont.INSTANCE, this.systemFontValue);
 			this.addPatcherIfNotEmpty(patchers, KeyboardScanAndRepeat.INSTANCE, this.keyboardScanAndRepeatValue);
 			this.addPatcherIfNotEmpty(patchers, Delay.INSTANCE, this.delayValue);
