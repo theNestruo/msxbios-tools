@@ -241,6 +241,9 @@ public class MsxBiosToolsApp implements Callable<Integer> {
 		@Option(names = { "--" + BorderColor.KEY }, description = BorderColor.PATCH_HELP)
 		private String borderColorValue;
 
+		@Option(names = { "--" + FunctionKeys.KEY }, description = FunctionKeys.PATCH_HELP)
+		private String functionKeysValue;
+
 		@Override
 		public Integer call() throws Exception {
 
@@ -256,6 +259,7 @@ public class MsxBiosToolsApp implements Callable<Integer> {
 			this.addPatcherIfNotEmpty(patchers, ScreenMode.INSTANCE, this.screenModeValue);
 			this.addPatcherIfNotEmpty(patchers, Screen0Width.INSTANCE, this.screen0WidthValue);
 			this.addPatcherIfNotEmpty(patchers, BorderColor.INSTANCE, this.borderColorValue);
+			this.addPatcherIfNotEmpty(patchers, FunctionKeys.INSTANCE, this.functionKeysValue);
 
 			if (patchers.isEmpty()) {
 				Logger.warn("Nothing to patch");
@@ -275,23 +279,18 @@ public class MsxBiosToolsApp implements Callable<Integer> {
 					return;
 				}
 
-				Logger.info("Patching {}...", patcher.getKey());
+				Logger.debug("Patching {}...", patcher.getKey());
 				final String value = pair.getValue();
 				patcher.patchValue(bios, value);
 				Logger.info("{} patched: {}", patcher.getKey(), patcher.getValue(bios));
 			});
 
-//			new MsxBiosToolsApp(inputFile)
-//					.patch(values);
+			Logger.debug("Patched BIOS will be written to BIOS file {}", this.outputPath);
+			Files.write(this.outputPath, bios);
+			Logger.info("BIOS file {} written", this.outputPath);
 
-			// throw new UnsupportedOperationException("Unimplemented method 'patch'");
 			return 0;
 		}
-
-		// private Path outputPath(final String suffix) {
-
-		// 	return this.outputPath != null ? this.outputPath : Paths.append(this.inputPath, suffix);
-		// }
 
 		private void addPatcherIfNotEmpty(
 				final List<Pair<Patcher, String>> patchers, final Patcher patcher, final String value) {
