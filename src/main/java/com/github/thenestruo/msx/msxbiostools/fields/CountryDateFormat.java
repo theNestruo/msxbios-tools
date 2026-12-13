@@ -39,21 +39,13 @@ public class CountryDateFormat extends MsxBiosViewer implements Patcher {
 	@Override
 	public void patchValue(final byte[] bios, final String newValue) {
 
-		switch (newValue) {
-		case "0":
-			bios[Msx.MSXID1] = (byte) (bios[Msx.MSXID1] & 0xf0 | 0x00);
-			return;
-
-		case "1":
-			bios[Msx.MSXID1] = (byte) (bios[Msx.MSXID1] & 0xf0 | 0x10);
-			return;
-
-		case "2":
-			bios[Msx.MSXID1] = (byte) (bios[Msx.MSXID1] & 0xf0 | 0x20);
-			return;
-
-		default:
-			throw new IllegalArgumentException("Invalid dateformat value: " + newValue);
-		}
+		bios[Msx.MSXID1] = (byte) (bios[Msx.MSXID1]
+			& 0x70
+			| switch (newValue) {
+				case "0" -> 0x00;
+				case "1" -> 0x10;
+				case "2" -> 0x20;
+				default -> throw new IllegalArgumentException("Invalid dateformat value: " + newValue);
+			});
 	}
 }

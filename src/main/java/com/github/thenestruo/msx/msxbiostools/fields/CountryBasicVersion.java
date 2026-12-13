@@ -38,17 +38,12 @@ public class CountryBasicVersion extends MsxBiosViewer implements Patcher {
 	@Override
 	public void patchValue(final byte[] bios, final String newValue) {
 
-		switch (newValue) {
-		case "0":
-			bios[Msx.MSXID2] = (byte) (bios[Msx.MSXID2] & 0xf0 | 0x00);
-			return;
-
-		case "1":
-			bios[Msx.MSXID2] = (byte) (bios[Msx.MSXID2] & 0xf0 | 0x10);
-			return;
-
-		default:
-			throw new IllegalArgumentException("Invalid BASIC value: " + newValue);
-		}
+		bios[Msx.MSXID2] = (byte) (bios[Msx.MSXID2]
+			& 0xf0
+			| switch (newValue) {
+				case "0" -> 0x00;
+				case "1" -> 0x10;
+				default -> throw new IllegalArgumentException("Invalid BASIC value: " + newValue);
+			});
 	}
 }

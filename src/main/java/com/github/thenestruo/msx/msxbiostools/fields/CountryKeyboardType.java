@@ -39,41 +39,18 @@ public class CountryKeyboardType extends MsxBiosViewer implements Patcher {
 	@Override
 	public void patchValue(final byte[] bios, final String newValue) {
 
-		switch (newValue) {
-		case "0":
-			bios[Msx.MSXID2] = (byte) (bios[Msx.MSXID2] & 0x0f | 0x00);
-			return;
-
-		case "1":
-			bios[Msx.MSXID2] = (byte) (bios[Msx.MSXID2] & 0x0f | 0x01);
-			return;
-
-		case "2":
-			bios[Msx.MSXID2] = (byte) (bios[Msx.MSXID2] & 0x0f | 0x02);
-			return;
-
-		case "3":
-			bios[Msx.MSXID2] = (byte) (bios[Msx.MSXID2] & 0x0f | 0x03);
-			return;
-
-		case "4":
-			bios[Msx.MSXID2] = (byte) (bios[Msx.MSXID2] & 0x0f | 0x04);
-			return;
-
-		case "5":
-			bios[Msx.MSXID2] = (byte) (bios[Msx.MSXID2] & 0x0f | 0x05);
-			return;
-
-		case "6":
-			bios[Msx.MSXID2] = (byte) (bios[Msx.MSXID2] & 0x0f | 0x06);
-			return;
-
-		case "7":
-			bios[Msx.MSXID2] = (byte) (bios[Msx.MSXID2] & 0x0f | 0x07);
-			return;
-
-		default:
-			throw new IllegalArgumentException("Invalid keyboard value: " + newValue);
-		}
+		bios[Msx.MSXID2] = (byte) (bios[Msx.MSXID2]
+			& 0x0f
+			| switch (newValue) {
+				case "0" -> 0x00;
+				case "1" -> 0x01;
+				case "2" -> 0x02;
+				case "3" -> 0x03;
+				case "4" -> 0x04;
+				case "5" -> 0x05;
+				case "6" -> 0x06;
+				case "7" -> 0x07;
+				default -> throw new IllegalArgumentException("Invalid keyboard value: " + newValue);
+			});
 	}
 }

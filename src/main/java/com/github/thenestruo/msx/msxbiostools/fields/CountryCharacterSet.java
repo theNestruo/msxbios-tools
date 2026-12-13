@@ -34,21 +34,13 @@ public class CountryCharacterSet extends MsxBiosViewer implements Patcher {
 	@Override
 	public void patchValue(final byte[] bios, final String newValue) {
 
-		switch (newValue) {
-		case "0":
-			bios[Msx.MSXID1] = (byte) (bios[Msx.MSXID1] & 0x0f | 0x00);
-			return;
-
-		case "1":
-			bios[Msx.MSXID1] = (byte) (bios[Msx.MSXID1] & 0x0f | 0x01);
-			return;
-
-		case "2":
-			bios[Msx.MSXID1] = (byte) (bios[Msx.MSXID1] & 0x0f | 0x02);
-			return;
-
-		default:
-			throw new IllegalArgumentException("Invalid charset value: " + newValue);
-		}
+		bios[Msx.MSXID1] = (byte) (bios[Msx.MSXID1]
+			& 0x0f
+			| switch (newValue) {
+				case "0" -> 0x00;
+				case "1" -> 0x01;
+				case "2" -> 0x02;
+				default -> throw new IllegalArgumentException("Invalid charset value: " + newValue);
+			});
 	}
 }
