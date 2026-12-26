@@ -22,6 +22,7 @@ import com.github.thenestruo.msx.msxbiostools.MsxBiosToolsApp.Patch;
 import com.github.thenestruo.msx.msxbiostools.MsxBiosToolsApp.ViewText;
 import com.github.thenestruo.msx.msxbiostools.MsxBiosToolsApp.ViewTsv;
 import com.github.thenestruo.msx.msxbiostools.fields.BorderColor;
+import com.github.thenestruo.msx.msxbiostools.fields.CopyrightNotice;
 import com.github.thenestruo.msx.msxbiostools.fields.CountryBasicVersion;
 import com.github.thenestruo.msx.msxbiostools.fields.CountryCharacterSet;
 import com.github.thenestruo.msx.msxbiostools.fields.CountryDateFormat;
@@ -90,7 +91,8 @@ public class MsxBiosToolsApp implements Callable<Integer> {
 						ScreenMode.INSTANCE,
 						Screen0Width.INSTANCE,
 						BorderColor.INSTANCE),
-				FunctionKeys.INSTANCE);
+				FunctionKeys.INSTANCE,
+				CopyrightNotice.INSTANCE);
 
 		@Parameters(paramLabel = "input", description = "input MSX BIOS file or directory")
 		private List<Path> inputPaths;
@@ -120,6 +122,7 @@ public class MsxBiosToolsApp implements Callable<Integer> {
 				bios = is.readNBytes(0x8000);
 			}
 
+			Logger.info("File: {}", inputPath);
 			for (final Viewer viewer : VIEWERS) {
 				if (viewer.canView(bios)) {
 					Logger.info("{}: {}", viewer.getKey(), viewer.getValue(bios));
@@ -244,6 +247,9 @@ public class MsxBiosToolsApp implements Callable<Integer> {
 		@Option(names = { "--" + FunctionKeys.KEY }, description = FunctionKeys.PATCH_HELP)
 		private String functionKeysValue;
 
+		@Option(names = { "--" + CopyrightNotice.KEY }, description = CopyrightNotice.PATCH_HELP)
+		private String copyrightNoticeValue;
+
 		@Override
 		public Integer call() throws Exception {
 
@@ -260,6 +266,7 @@ public class MsxBiosToolsApp implements Callable<Integer> {
 			this.addPatcherIfNotEmpty(patchers, Screen0Width.INSTANCE, this.screen0WidthValue);
 			this.addPatcherIfNotEmpty(patchers, BorderColor.INSTANCE, this.borderColorValue);
 			this.addPatcherIfNotEmpty(patchers, FunctionKeys.INSTANCE, this.functionKeysValue);
+			this.addPatcherIfNotEmpty(patchers, CopyrightNotice.INSTANCE, this.copyrightNoticeValue);
 
 			if (patchers.isEmpty()) {
 				Logger.warn("Nothing to patch");

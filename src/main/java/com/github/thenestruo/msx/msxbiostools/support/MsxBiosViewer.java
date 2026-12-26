@@ -9,6 +9,7 @@ public abstract class MsxBiosViewer implements Viewer {
 	 * @param bios the byte array
 	 * @return true if the byte array looks like an MSX BIOS image
 	 */
+	@Override
 	public boolean canView(byte[] bios) {
 
 		return (bios != null)
